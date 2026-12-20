@@ -7,7 +7,7 @@ def read_input():
     try:
         for name in os.listdir('/input'):
             if name.endswith('.in'):
-                with open('/input/' + name) as f:
+                with open('/input/' + name, encoding='utf-8') as f:
                     return f.read(), '/output/' + name[:-3] + '.out'
     except OSError:
         pass
@@ -59,7 +59,7 @@ def solve(n, grid, less, greater):
         for idx in range(k, len(empties)):
             i = empties[idx]
             m = candidates(i)
-            cnt = bin(m).count('1')
+            cnt = m.bit_count()
             if cnt == 0:
                 return False
             if cnt < best_cnt:
